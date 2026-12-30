@@ -1,0 +1,12 @@
+S01 - Create the database
+=========================
+
+FILE: 01_create_database.sql
+HOW:  Query Tool on the postgres database. Highlight the CREATE DATABASE statement and press F5.
+
+SQL RUN:
+CREATE DATABASE hospital_db
+    WITH ENCODING = 'UTF8';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+CREATE DATABASE

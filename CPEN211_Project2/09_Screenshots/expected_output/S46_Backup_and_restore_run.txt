@@ -1,0 +1,15 @@
+S46 - Backup and restore run
+============================
+
+FILE: 08_backup_restore.bat
+HOW:  Double-click 08_backup_restore.bat (edit PGBIN first if needed), type the postgres password. Screenshot the window at the end.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+hospital_db_backup.dump created (58,767 bytes in the test run)
+table_name  | count 
+-------------+-------
+ patient     |    45
+ appointment |   106
+ bill        |    79
+ payment     |    73
+(4 rows)

@@ -1,0 +1,21 @@
+S19 - PQ1 AFTER indexing
+========================
+
+FILE: 05b_indexing_performance.sql
+HOW:  Highlight the EXPLAIN ANALYZE under 'PQ1 (after)' and press F5.
+
+SQL RUN:
+-- PQ1 (after)
+EXPLAIN ANALYZE
+SELECT patient_id, hospital_number, first_name, last_name, phone
+FROM   patient
+WHERE  phone = '020-0054321';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_patient_phone on patient  (cost=0.42..8.44 rows=1 width=42) (actual time=0.028..0.028 rows=1 loops=1)
+   Index Cond: ((phone)::text = '020-0054321'::text)
+ Planning Time: 0.444 ms
+ Execution Time: 0.060 ms
+(4 rows)

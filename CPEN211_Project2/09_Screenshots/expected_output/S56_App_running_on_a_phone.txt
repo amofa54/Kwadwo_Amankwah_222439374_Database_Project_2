@@ -1,0 +1,8 @@
+S56 - App - running on a phone
+==============================
+
+FILE: app/ (python app.py)
+HOW:  On the phone (same Wi-Fi) open http://<laptop IPv4>:5000 and log in. Optionally Add to Home screen.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

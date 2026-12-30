@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <h1 class="h4 mb-0">{{ 'My appointments' if me.role == 'doctor' else 'Appointments' }}</h1>
+  {% if me.role in ('admin','receptionist') %}<a class="btn btn-brand" href="{{ url_for('appointment_new') }}"><i class="bi bi-calendar-plus"></i> Book appointment</a>{% endif %}
+</div>
+<div class="btn-group mb-3 flex-wrap" role="group">
+  {% for s in ['Scheduled','Completed','Cancelled','No-Show','All'] %}
+  <a class="btn btn-sm {{ 'btn-brand' if s == status else 'btn-outline-brand' }}" href="{{ url_for('appointments', status=s) }}">{{ s }}</a>{% endfor %}
+</div>
+<div class="table-responsive card"><table class="table align-middle mb-0">
+  <thead class="table-light"><tr><th>Date & time</th><th>Patient</th><th class="d-none d-md-table-cell">Doctor</th><th class="d-none d-lg-table-cell">Reason</th><th>Status</th><th></th></tr></thead>
+  {% for a in rows %}<tr>
+    <td class="text-nowrap">{{ a.appointment_time.strftime('%d %b %Y') }}<div class="small text-muted">{{ a.appointment_time.strftime('%H:%M') }}</div></td>
+    <td><a href="{{ url_for('patient_detail', pid=a.patient_id) }}">{{ a.patient }}</a><div class="small text-muted text-nowrap">{{ a.hospital_number }}</div></td>
+    <td class="d-none d-md-table-cell">{{ a.doctor }}<div class="small text-muted">{{ a.dept_name }}</div></td>
+    <td class="d-none d-lg-table-cell">{{ a.reason }}</td>
+    <td><span class="badge status-{{ a.status|lower }}">{{ a.status }}</span></td>
+    <td class="text-end text-nowrap">
+      {% if a.status == 'Scheduled' %}
+        {% if me.role == 'doctor' %}<a class="btn btn-sm btn-brand" href="{{ url_for('consult', aid=a.appointment_id) }}">Consult</a>{% endif %}
+        <form method="post" action="{{ url_for('appointment_status', aid=a.appointment_id) }}" class="d-inline">
+          <select name="status" class="form-select form-select-sm d-inline w-auto" onchange="if(confirm('Change status?')) this.form.submit()">
+            <option value="">Mark as…</option><option>Cancelled</option><option>No-Show</option></select></form>
+      {% endif %}
+    </td></tr>
+  {% else %}<tr><td colspan="6" class="text-muted">No appointments with status {{ status }}.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

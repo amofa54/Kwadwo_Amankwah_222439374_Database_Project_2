@@ -1,0 +1,8 @@
+S53 - App - admin processes GHS 500
+===================================
+
+FILE: app/ (python app.py)
+HOW:  Log out; log in as admin_kwame / Admin@2026 > Billing > All bills > pick an unpaid bill > Process payment (GHS 500).
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

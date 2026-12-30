@@ -1,0 +1,8 @@
+S52 - App - doctor records a consultation
+=========================================
+
+FILE: app/ (python app.py)
+HOW:  Log out; log in as dr_boateng / Doctor@2026 > My appointments > Consult > fill in > Save.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

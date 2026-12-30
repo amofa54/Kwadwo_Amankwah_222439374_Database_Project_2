@@ -1,0 +1,36 @@
+S16 - PQ2 BEFORE indexing - patient appointment history
+=======================================================
+
+FILE: 05b_indexing_performance.sql
+HOW:  Highlight the EXPLAIN ANALYZE under 'PQ2 (before)' and press F5. Screenshot the plan, including the Execution Time line.
+
+SQL RUN:
+-- PQ2 (before): one patient's appointment history
+EXPLAIN ANALYZE
+SELECT a.appointment_id, a.appointment_time, a.status, a.doctor_id
+FROM   patient p
+JOIN   appointment a ON a.patient_id = p.patient_id
+WHERE  p.hospital_number = 'OMC-154321'
+ORDER BY a.appointment_time;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=5959.17..5959.41 rows=2 width=25) (actual time=31.014..31.928 rows=3 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   ->  Sort  (cost=4959.15..4959.16 rows=1 width=25) (actual time=24.611..24.615 rows=1 loops=3)
+         Sort Key: a.appointment_time
+         Sort Method: quicksort  Memory: 25kB
+         Worker 0:  Sort Method: quicksort  Memory: 25kB
+         Worker 1:  Sort Method: quicksort  Memory: 25kB
+         ->  Hash Join  (cost=8.45..4959.14 rows=1 width=25) (actual time=11.468..24.585 rows=1 loops=3)
+               Hash Cond: (a.patient_id = p.patient_id)
+               ->  Parallel Seq Scan on appointment a  (cost=0.00..4622.44 rows=125044 width=29) (actual time=0.007..16.210 rows=100035 loops=3)
+               ->  Hash  (cost=8.44..8.44 rows=1 width=4) (actual time=0.054..0.055 rows=1 loops=3)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     ->  Index Scan using patient_hospital_number_key on patient p  (cost=0.42..8.44 rows=1 width=4) (actual time=0.046..0.047 rows=1 loops=3)
+                           Index Cond: ((hospital_number)::text = 'OMC-154321'::text)
+ Planning Time: 1.141 ms
+ Execution Time: 32.017 ms
+(17 rows)

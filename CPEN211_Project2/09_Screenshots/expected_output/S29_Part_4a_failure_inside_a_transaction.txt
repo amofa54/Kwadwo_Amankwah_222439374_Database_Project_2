@@ -1,0 +1,23 @@
+S29 - Part 4a - failure inside a transaction
+============================================
+
+FILE: 06b_transaction_demo.sql
+HOW:  Highlight PART 4 from BEGIN; to COMMIT; and press F5.
+
+SQL RUN:
+BEGIN;
+    INSERT INTO payment (bill_id, amount, payment_method, payment_reference)
+    SELECT bill_id, 2000.00, 'Card', 'DEMO-CARD-0003'
+    FROM   bill WHERE bill_number = 'BILL-2026-00077';
+
+    UPDATE bill
+    SET    amount_paid = amount_paid + 2000.00
+    WHERE  bill_number = 'BILL-2026-00077';
+COMMIT;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+BEGIN
+INSERT 0 1
+ROLLBACK
+ERROR:  new row for relation "bill" violates check constraint "chk_not_overpaid"
+DETAIL:  Failing row contains (77, BILL-2026-00077, 77, 2026-12-02 12:17:00, 350.00, 60.00, 840.00, 1250.00, 2500.00, -1250.00, Partially Paid).

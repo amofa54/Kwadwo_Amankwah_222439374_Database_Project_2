@@ -1,0 +1,28 @@
+S17 - PQ3 BEFORE indexing - monthly revenue
+===========================================
+
+FILE: 05b_indexing_performance.sql
+HOW:  Highlight the EXPLAIN ANALYZE under 'PQ3 (before)' and press F5. Screenshot the plan, including the Execution Time line.
+
+SQL RUN:
+-- PQ3 (before): revenue collected in one month
+EXPLAIN ANALYZE
+SELECT COUNT(*) AS payments, SUM(amount) AS revenue_ghs
+FROM   payment
+WHERE  paid_at >= TIMESTAMP '2021-03-01'
+AND    paid_at <  TIMESTAMP '2021-04-01';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=4515.09..4515.10 rows=1 width=40) (actual time=10.337..13.099 rows=1 loops=1)
+   ->  Gather  (cost=4514.97..4515.08 rows=1 width=40) (actual time=10.172..13.080 rows=2 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         ->  Partial Aggregate  (cost=3514.97..3514.98 rows=1 width=40) (actual time=8.382..8.384 rows=1 loops=2)
+               ->  Parallel Seq Scan on payment  (cost=0.00..3504.84 rows=2024 width=5) (actual time=5.896..8.216 rows=1786 loops=2)
+                     Filter: ((paid_at >= '2021-03-01 00:00:00'::timestamp without time zone) AND (paid_at < '2021-04-01 00:00:00'::timestamp without time zone))
+                     Rows Removed by Filter: 88249
+ Planning Time: 0.505 ms
+ Execution Time: 13.171 ms
+(10 rows)

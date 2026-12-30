@@ -1,0 +1,23 @@
+S45 - Permission granted back
+=============================
+
+FILE: 07_security.sql
+HOW:  Highlight E3 and press F5.
+
+SQL RUN:
+-- E3. Give the permission back (so the application keeps working)
+RESET ROLE;
+GRANT UPDATE ON appointment TO receptionist_role;
+SELECT grantee, privilege_type FROM information_schema.role_table_grants
+WHERE  table_name = 'appointment' AND grantee = 'receptionist_role'
+ORDER BY privilege_type;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+RESET
+GRANT
+      grantee      | privilege_type 
+-------------------+----------------
+ receptionist_role | INSERT
+ receptionist_role | SELECT
+ receptionist_role | UPDATE
+(3 rows)

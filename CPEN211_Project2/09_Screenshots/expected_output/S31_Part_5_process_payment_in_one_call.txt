@@ -1,0 +1,14 @@
+S31 - Part 5 - process_payment() in one call
+============================================
+
+FILE: 06b_transaction_demo.sql
+HOW:  Highlight the PART 5 SELECT and press F5.
+
+SQL RUN:
+SELECT * FROM process_payment('BILL-2026-00077', 100.00, 'Cash', 'DEMO-CASH-0005');
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+r_payment_id |  r_bill_number  | r_total | r_amount_paid | r_balance |    r_status    
+--------------+-----------------+---------+---------------+-----------+----------------
+       180073 | BILL-2026-00077 | 1250.00 |        600.00 |    650.00 | Partially Paid
+(1 row)

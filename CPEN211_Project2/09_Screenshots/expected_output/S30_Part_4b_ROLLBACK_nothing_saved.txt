@@ -1,0 +1,21 @@
+S30 - Part 4b - ROLLBACK, nothing saved
+=======================================
+
+FILE: 06b_transaction_demo.sql
+HOW:  Highlight ROLLBACK; and the SELECT under it, and press F5.
+
+SQL RUN:
+ROLLBACK;
+
+SELECT b.bill_number, b.amount_paid, b.balance,
+       (SELECT COUNT(*) FROM payment p WHERE p.payment_reference = 'DEMO-CARD-0003') AS card_payment_rows
+FROM   bill b WHERE b.bill_number = 'BILL-2026-00077';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+ROLLBACK
+   bill_number   | amount_paid | balance | card_payment_rows 
+-----------------+-------------+---------+-------------------
+ BILL-2026-00077 |      500.00 |  750.00 |                 0
+(1 row)
+
+WARNING:  there is no transaction in progress

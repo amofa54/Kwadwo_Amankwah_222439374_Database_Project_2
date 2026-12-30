@@ -1,0 +1,8 @@
+S23 - Payment function created
+==============================
+
+FILE: 06a_payment_function.sql
+HOW:  Run the whole file (F5).
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+CREATE FUNCTION

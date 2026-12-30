@@ -1,0 +1,29 @@
+S26 - Part 2a - inside the transaction
+======================================
+
+FILE: 06b_transaction_demo.sql
+HOW:  Highlight PART 2 from BEGIN; down to the SELECT just above ROLLBACK; and press F5.
+
+SQL RUN:
+BEGIN;
+
+    INSERT INTO payment (bill_id, amount, payment_method, payment_reference)
+    SELECT bill_id, 500.00, 'Cash', 'DEMO-CASH-0002'
+    FROM   bill WHERE bill_number = 'BILL-2026-00077';
+
+    UPDATE bill
+    SET    amount_paid = amount_paid + 500.00, status = 'Partially Paid'
+    WHERE  bill_number = 'BILL-2026-00077';
+
+    -- seen INSIDE the transaction: balance 250.00
+    SELECT bill_number, amount_paid, balance FROM bill
+    WHERE  bill_number = 'BILL-2026-00077';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+BEGIN
+INSERT 0 1
+UPDATE 1
+   bill_number   | amount_paid | balance 
+-----------------+-------------+---------
+ BILL-2026-00077 |     1000.00 |  250.00
+(1 row)

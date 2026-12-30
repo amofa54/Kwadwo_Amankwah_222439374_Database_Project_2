@@ -1,0 +1,8 @@
+S49 - App - receptionist registers a patient
+============================================
+
+FILE: app/ (python app.py)
+HOW:  Log in as recep_ama / Recep@2026 > Register patient > fill in and save.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

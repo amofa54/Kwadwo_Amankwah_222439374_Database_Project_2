@@ -1,0 +1,16 @@
+S43 - Before REVOKE - update allowed
+====================================
+
+FILE: 07_security.sql
+HOW:  Highlight E1 and press F5.
+
+SQL RUN:
+-- E1. Before revoking: the receptionist can update an appointment
+RESET ROLE;
+SET ROLE recep_ama;
+UPDATE appointment SET reason = reason WHERE appointment_id = 1;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+RESET
+SET
+UPDATE 1

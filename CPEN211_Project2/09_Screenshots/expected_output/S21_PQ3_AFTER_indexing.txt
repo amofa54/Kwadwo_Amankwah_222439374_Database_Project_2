@@ -1,0 +1,23 @@
+S21 - PQ3 AFTER indexing
+========================
+
+FILE: 05b_indexing_performance.sql
+HOW:  Highlight the EXPLAIN ANALYZE under 'PQ3 (after)' and press F5.
+
+SQL RUN:
+-- PQ3 (after)
+EXPLAIN ANALYZE
+SELECT COUNT(*) AS payments, SUM(amount) AS revenue_ghs
+FROM   payment
+WHERE  paid_at >= TIMESTAMP '2021-03-01'
+AND    paid_at <  TIMESTAMP '2021-04-01';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=171.95..171.96 rows=1 width=40) (actual time=0.881..0.882 rows=1 loops=1)
+   ->  Index Scan using idx_payment_paid_at on payment  (cost=0.29..154.47 rows=3496 width=5) (actual time=0.028..0.502 rows=3571 loops=1)
+         Index Cond: ((paid_at >= '2021-03-01 00:00:00'::timestamp without time zone) AND (paid_at < '2021-04-01 00:00:00'::timestamp without time zone))
+ Planning Time: 0.489 ms
+ Execution Time: 0.948 ms
+(5 rows)

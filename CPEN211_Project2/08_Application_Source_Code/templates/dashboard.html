@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Welcome, {{ me.display }}</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="stat"><div class="stat-label">Registered patients</div><div class="stat-value">{{ '{:,}'.format(stats.patients) }}</div></div></div>
+  {% if me.role == 'doctor' %}
+  <div class="col-6 col-md-3"><div class="stat"><div class="stat-label">My upcoming appointments</div><div class="stat-value">{{ stats.my_upcoming }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat"><div class="stat-label">My consultations (RLS)</div><div class="stat-value">{{ '{:,}'.format(stats.my_consultations) }}</div></div></div>
+  {% else %}
+  <div class="col-6 col-md-3"><div class="stat"><div class="stat-label">Scheduled appointments</div><div class="stat-value">{{ stats.scheduled }}</div></div></div>
+  {% endif %}
+  {% if me.role == 'admin' %}
+  <div class="col-6 col-md-3"><div class="stat"><div class="stat-label">Outstanding bills</div><div class="stat-value">{{ stats.outstanding|ghs }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat"><div class="stat-label">Consultations to bill</div><div class="stat-value">{{ stats.to_bill }}</div></div></div>
+  {% endif %}
+</div>
+<div class="d-flex flex-wrap gap-2 mb-4">
+  {% if me.role in ('admin','receptionist') %}
+  <a class="btn btn-brand" href="{{ url_for('patient_new') }}"><i class="bi bi-person-plus"></i> Register patient</a>
+  <a class="btn btn-outline-brand" href="{{ url_for('appointment_new') }}"><i class="bi bi-calendar-plus"></i> Book appointment</a>
+  {% endif %}
+  {% if me.role == 'admin' %}<a class="btn btn-outline-brand" href="{{ url_for('bills') }}"><i class="bi bi-cash-coin"></i> Take a payment</a>{% endif %}
+</div>
+<div class="card"><div class="card-header bg-white fw-semibold">Next scheduled appointments</div>
+<div class="list-group list-group-flush">
+  {% for a in upcoming %}
+  <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div><div class="fw-semibold">{{ a.patient }} <span class="text-muted small">{{ a.hospital_number }}</span></div>
+      <div class="small text-muted">{{ a.appointment_time.strftime('%a %d %b %Y, %H:%M') }} · {{ a.doctor }} · {{ a.reason }}</div></div>
+    {% if me.role == 'doctor' %}<a class="btn btn-sm btn-brand" href="{{ url_for('consult', aid=a.appointment_id) }}">Start consultation</a>{% endif %}
+  </div>
+  {% else %}<div class="list-group-item text-muted">No scheduled appointments.</div>{% endfor %}
+</div></div>
+{% endblock %}

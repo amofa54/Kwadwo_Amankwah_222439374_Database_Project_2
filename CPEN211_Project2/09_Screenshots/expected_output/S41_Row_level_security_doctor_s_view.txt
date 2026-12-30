@@ -1,0 +1,18 @@
+S41 - Row-level security - doctor's view
+========================================
+
+FILE: 07_security.sql
+HOW:  Highlight the D4 SET ROLE dr_boateng; and the first SELECT, and press F5.
+
+SQL RUN:
+SET ROLE dr_boateng;
+SELECT  CURRENT_USER AS logged_in_as,
+        COUNT(*)     AS consultations_visible
+FROM    consultation;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+SET
+ logged_in_as | consultations_visible 
+--------------+-----------------------
+ dr_boateng   |                    15
+(1 row)

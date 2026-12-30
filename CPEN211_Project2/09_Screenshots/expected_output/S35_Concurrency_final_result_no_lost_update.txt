@@ -1,0 +1,15 @@
+S35 - Concurrency - final result, no lost update
+================================================
+
+FILE: 06d_concurrency_user_B.sql
+HOW:  Tab 2: run STEP 6 (B's payment and COMMIT), then highlight the STEP 7 payments SELECT and press F5.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+bill_number | total_amount | amount_paid | balance | status
+BILL-2026-00077 | 1250.00 | 1250.00 | 0.00 | Paid
+
+payment_reference | amount | payment_method | paid_at
+DEMO-MOMO-0001 | 500.00 | Mobile Money | 2026-12-29 12:26:43.639055
+DEMO-CASH-0005 | 100.00 | Cash | 2026-12-29 12:26:43.885747
+DEMO-USERA-0006 | 500.00 | Mobile Money | 2026-12-29 12:26:43.899697
+DEMO-USERB-0007 | 150.00 | Cash | 2026-12-29 12:26:43.905838

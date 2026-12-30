@@ -1,0 +1,62 @@
+S08 - Query 5 - Identify patients with outstanding bills
+========================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q5 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q5. Identify patients with outstanding bills
+-- ---------------------------------------------------------------------
+SELECT  p.hospital_number,
+        p.first_name || ' ' || p.last_name           AS patient,
+        p.phone,
+        b.bill_number,
+        b.issued_at::DATE                            AS bill_date,
+        b.total_amount,
+        b.amount_paid,
+        b.balance                                    AS outstanding_ghs,
+        b.status,
+        CURRENT_DATE - b.issued_at::DATE             AS days_outstanding
+FROM    bill b
+JOIN    consultation c ON c.consultation_id = b.consultation_id
+JOIN    appointment  a ON a.appointment_id  = c.appointment_id
+JOIN    patient      p ON p.patient_id      = a.patient_id
+WHERE   b.balance > 0
+ORDER BY b.balance DESC;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+hospital_number |     patient      |    phone     |   bill_number   | bill_date  | total_amount | amount_paid | outstanding_ghs |     status     | days_outstanding 
+-----------------+------------------+--------------+-----------------+------------+--------------+-------------+-----------------+----------------+------------------
+ OMC-000001      | Yaw Amoah        | 024-934-9032 | BILL-2026-00077 | 2026-12-02 |      1250.00 |        0.00 |         1250.00 | Unpaid         |               27
+ OMC-000035      | Abena Amponsah   | 050-141-8714 | BILL-2026-00040 | 2026-07-28 |       409.00 |        0.00 |          409.00 | Unpaid         |              154
+ OMC-000009      | Adwoa Gyamfi     | 020-685-3797 | BILL-2026-00055 | 2026-09-04 |       400.00 |        0.00 |          400.00 | Unpaid         |              116
+ OMC-000035      | Abena Amponsah   | 050-141-8714 | BILL-2026-00009 | 2026-01-30 |       365.00 |        0.00 |          365.00 | Unpaid         |              333
+ OMC-000011      | Akosua Nkansah   | 026-934-7811 | BILL-2026-00067 | 2026-10-15 |       336.00 |        0.00 |          336.00 | Unpaid         |               75
+ OMC-000003      | Priscilla Addo   | 026-125-4678 | BILL-2026-00069 | 2026-10-22 |       309.60 |        0.00 |          309.60 | Unpaid         |               68
+ OMC-000032      | Kwaku Annan      | 055-992-9650 | BILL-2026-00072 | 2026-11-17 |       298.80 |        0.00 |          298.80 | Unpaid         |               42
+ OMC-000021      | Yayra Lamptey    | 055-686-1731 | BILL-2026-00070 | 2026-11-02 |       445.00 |      178.00 |          267.00 | Partially Paid |               57
+ OMC-000015      | Enyonam Sackey   | 055-981-9212 | BILL-2026-00043 | 2026-07-31 |       444.00 |      178.00 |          266.00 | Partially Paid |              151
+ OMC-000013      | Ama Osei         | 027-161-6836 | BILL-2026-00019 | 2026-04-01 |       258.80 |        0.00 |          258.80 | Unpaid         |              272
+ OMC-000021      | Yayra Lamptey    | 055-686-1731 | BILL-2026-00063 | 2026-10-07 |       245.00 |        0.00 |          245.00 | Unpaid         |               83
+ OMC-000043      | Mawuli Agyei     | 024-924-7814 | BILL-2026-00054 | 2026-09-01 |       225.00 |        0.00 |          225.00 | Unpaid         |              119
+ OMC-000019      | Fiifi Darko      | 054-863-7538 | BILL-2026-00062 | 2026-10-06 |       225.00 |        0.00 |          225.00 | Unpaid         |               84
+ OMC-000006      | Ato Appiah       | 027-372-9166 | BILL-2026-00020 | 2026-04-01 |       411.20 |      206.00 |          205.20 | Partially Paid |              272
+ OMC-000012      | Comfort Opoku    | 026-953-3989 | BILL-2026-00044 | 2026-08-12 |       186.00 |        0.00 |          186.00 | Unpaid         |              139
+ OMC-000030      | Doris Dankwa     | 055-425-8859 | BILL-2026-00065 | 2026-10-13 |       177.00 |        0.00 |          177.00 | Unpaid         |               77
+ OMC-000031      | Mabel Asamoah    | 054-695-1887 | BILL-2026-00013 | 2026-02-20 |       284.00 |      114.00 |          170.00 | Partially Paid |              312
+ OMC-000008      | Paa Frimpong     | 020-927-3433 | BILL-2026-00045 | 2026-08-13 |       168.00 |        0.00 |          168.00 | Unpaid         |              138
+ OMC-000027      | Naa Ocran        | 020-794-9952 | BILL-2026-00064 | 2026-10-07 |       236.00 |       71.00 |          165.00 | Partially Paid |               83
+ OMC-000042      | Ruth Konadu      | 026-243-5827 | BILL-2026-00021 | 2026-04-02 |       317.00 |      158.00 |          159.00 | Partially Paid |              271
+ OMC-000007      | Doris Badu       | 055-780-9060 | BILL-2026-00042 | 2026-07-30 |       365.00 |      219.00 |          146.00 | Partially Paid |              152
+ OMC-000030      | Doris Dankwa     | 055-425-8859 | BILL-2026-00034 | 2026-06-26 |       228.80 |       92.00 |          136.80 | Partially Paid |              186
+ OMC-000017      | Priscilla Wiredu | 020-486-4920 | BILL-2026-00073 | 2026-11-17 |       266.00 |      133.00 |          133.00 | Partially Paid |               42
+ OMC-000010      | Mawuli Larbi     | 020-828-1335 | BILL-2026-00079 | 2026-12-08 |       177.00 |       53.00 |          124.00 | Partially Paid |               21
+ OMC-000035      | Abena Amponsah   | 050-141-8714 | BILL-2026-00012 | 2026-02-16 |       245.00 |      122.00 |          123.00 | Partially Paid |              316
+ OMC-000043      | Mawuli Agyei     | 024-924-7814 | BILL-2026-00059 | 2026-09-28 |       230.00 |      115.00 |          115.00 | Partially Paid |               92
+ OMC-000036      | Fiifi Baah       | 054-481-3597 | BILL-2026-00048 | 2026-08-19 |       186.00 |       74.00 |          112.00 | Partially Paid |              132
+ OMC-000008      | Paa Frimpong     | 020-927-3433 | BILL-2026-00033 | 2026-06-11 |       216.00 |      108.00 |          108.00 | Partially Paid |              201
+ OMC-000029      | Yaw Boakye       | 020-311-3798 | BILL-2026-00061 | 2026-10-02 |       260.00 |      156.00 |          104.00 | Partially Paid |               88
+ OMC-000006      | Ato Appiah       | 027-372-9166 | BILL-2026-00050 | 2026-08-20 |       195.00 |      116.00 |           79.00 | Partially Paid |              131
+ OMC-000004      | Esther Tetteh    | 020-785-6040 | BILL-2026-00071 | 2026-11-03 |       195.00 |      117.00 |           78.00 | Partially Paid |               56
+(31 rows)

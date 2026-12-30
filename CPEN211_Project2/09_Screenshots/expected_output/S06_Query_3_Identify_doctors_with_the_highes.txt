@@ -1,0 +1,38 @@
+S06 - Query 3 - Identify doctors with the highest number of appointments
+========================================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q3 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q3. Identify doctors with the highest number of appointments
+--     (CTE + window function RANK(); ties are all shown)
+-- ---------------------------------------------------------------------
+WITH appointment_counts AS (
+    SELECT  d.doctor_id,
+            'Dr. ' || d.first_name || ' ' || d.last_name AS doctor,
+            dep.dept_name,
+            COUNT(a.appointment_id)                      AS total_appointments
+    FROM    doctor d
+    JOIN    department dep ON dep.department_id = d.department_id
+    LEFT JOIN appointment a ON a.doctor_id = d.doctor_id
+    GROUP BY d.doctor_id, d.first_name, d.last_name, dep.dept_name
+),
+ranked AS (
+    SELECT  *,
+            RANK() OVER (ORDER BY total_appointments DESC) AS appointment_rank
+    FROM    appointment_counts
+)
+SELECT  appointment_rank, doctor, dept_name, total_appointments
+FROM    ranked
+WHERE   appointment_rank <= 3          -- top 3 (rank 1 = the highest)
+ORDER BY appointment_rank, doctor;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+appointment_rank |      doctor       |        dept_name         | total_appointments 
+------------------+-------------------+--------------------------+--------------------
+                1 | Dr. Efua Mensah   | General Outpatient (OPD) |                 23
+                2 | Dr. Kwame Boateng | General Outpatient (OPD) |                 18
+                3 | Dr. Akosua Darko  | Paediatrics              |                 12
+(3 rows)

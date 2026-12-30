@@ -1,0 +1,8 @@
+S55 - App - reports
+===================
+
+FILE: app/ (python app.py)
+HOW:  Click Reports.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

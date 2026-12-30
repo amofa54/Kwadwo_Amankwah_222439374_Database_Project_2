@@ -1,0 +1,16 @@
+S22 - Synthetic records removed
+===============================
+
+FILE: 05c_remove_bulk_data.sql
+HOW:  Run the whole file (F5) after taking S14-S21.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+ANALYZE
+  table_name  | records 
+--------------+---------
+ patient      |      45
+ appointment  |     106
+ consultation |      79
+ bill         |      79
+ payment      |      69
+(5 rows)

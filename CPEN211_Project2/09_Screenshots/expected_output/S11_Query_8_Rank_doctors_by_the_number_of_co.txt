@@ -1,0 +1,38 @@
+S11 - Query 8 - Rank doctors by the number of consultations performed
+=====================================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q8 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q8. Rank doctors by the number of consultations performed
+--     (window functions RANK() and DENSE_RANK())
+-- ---------------------------------------------------------------------
+SELECT  RANK()       OVER (ORDER BY COUNT(c.consultation_id) DESC) AS rank,
+        DENSE_RANK() OVER (ORDER BY COUNT(c.consultation_id) DESC) AS dense_rank,
+        'Dr. ' || d.first_name || ' ' || d.last_name               AS doctor,
+        d.specialization,
+        COUNT(c.consultation_id)                                   AS consultations
+FROM    doctor d
+LEFT JOIN appointment  a ON a.doctor_id      = d.doctor_id
+LEFT JOIN consultation c ON c.appointment_id = a.appointment_id
+GROUP BY d.doctor_id, d.first_name, d.last_name, d.specialization
+ORDER BY rank, doctor;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+rank | dense_rank |      doctor       |      specialization      | consultations 
+------+------------+-------------------+--------------------------+---------------
+    1 |          1 | Dr. Efua Mensah   | General Practitioner     |            17
+    2 |          2 | Dr. Kwame Boateng | Family Physician         |            15
+    3 |          3 | Dr. Akosua Darko  | Neonatologist            |            11
+    4 |          4 | Dr. Kofi Asante   | Cardiologist             |             7
+    4 |          4 | Dr. Yaw Ofori     | Paediatrician            |             7
+    6 |          5 | Dr. Esi Quaye     | Cardiologist             |             5
+    6 |          5 | Dr. Selorm Agbeko | Dental Surgeon           |             5
+    8 |          6 | Dr. Abena Owusu   | Gynaecologist            |             3
+    8 |          6 | Dr. Adwoa Sarpong | Physiotherapy Consultant |             3
+   10 |          7 | Dr. Dzifa Kumi    | Orthodontist             |             2
+   10 |          7 | Dr. Kojo Antwi    | Orthopaedic Surgeon      |             2
+   10 |          7 | Dr. Nana Agyeman  | Obstetrician             |             2
+(12 rows)

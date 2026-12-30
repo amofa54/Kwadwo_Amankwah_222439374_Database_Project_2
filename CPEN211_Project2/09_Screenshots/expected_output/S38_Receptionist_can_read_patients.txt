@@ -1,0 +1,21 @@
+S38 - Receptionist can read patients
+====================================
+
+FILE: 07_security.sql
+HOW:  Highlight D1 (SET ROLE recep_ama; and the SELECT) and press F5.
+
+SQL RUN:
+-- D1. A receptionist CAN read patients and appointments
+SET ROLE recep_ama;
+SELECT hospital_number, first_name, last_name, phone FROM patient ORDER BY patient_id LIMIT 5;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+SET
+ hospital_number | first_name | last_name |    phone     
+-----------------+------------+-----------+--------------
+ OMC-000001      | Yaw        | Amoah     | 024-934-9032
+ OMC-000002      | Abena      | Owusu     | 050-416-1405
+ OMC-000003      | Priscilla  | Addo      | 026-125-4678
+ OMC-000004      | Esther     | Tetteh    | 020-785-6040
+ OMC-000005      | Aseye      | Ansah     | 020-577-9376
+(5 rows)

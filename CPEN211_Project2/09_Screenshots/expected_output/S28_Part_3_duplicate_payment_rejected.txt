@@ -1,0 +1,12 @@
+S28 - Part 3 - duplicate payment rejected
+=========================================
+
+FILE: 06b_transaction_demo.sql
+HOW:  Highlight the PART 3 SELECT and press F5.
+
+SQL RUN:
+SELECT * FROM process_payment('BILL-2026-00077', 500.00, 'Mobile Money', 'DEMO-MOMO-0001');
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+ERROR:  Duplicate payment rejected: reference DEMO-MOMO-0001 has already been processed
+CONTEXT:  PL/pgSQL function process_payment(character varying,numeric,character varying,character varying) line 18 at RAISE

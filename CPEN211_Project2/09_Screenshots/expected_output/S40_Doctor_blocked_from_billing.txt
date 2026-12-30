@@ -1,0 +1,14 @@
+S40 - Doctor blocked from billing
+=================================
+
+FILE: 07_security.sql
+HOW:  Highlight D3 and press F5.
+
+SQL RUN:
+-- D3. A doctor can NOT see billing information
+SET ROLE dr_boateng;
+SELECT * FROM bill LIMIT 5;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+SET
+ERROR:  permission denied for table bill

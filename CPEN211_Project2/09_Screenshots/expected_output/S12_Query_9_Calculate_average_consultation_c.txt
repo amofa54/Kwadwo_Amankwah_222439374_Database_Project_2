@@ -1,0 +1,32 @@
+S12 - Query 9 - Calculate average consultation charges by department
+====================================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q9 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q9. Calculate average consultation charges by department
+-- ---------------------------------------------------------------------
+SELECT  dep.dept_name,
+        COUNT(b.bill_id)                         AS consultations_billed,
+        ROUND(AVG(b.consultation_charge), 2)     AS avg_consultation_charge_ghs,
+        ROUND(AVG(b.total_amount), 2)            AS avg_total_bill_ghs
+FROM    department   dep
+JOIN    doctor       d ON d.department_id   = dep.department_id
+JOIN    appointment  a ON a.doctor_id       = d.doctor_id
+JOIN    consultation c ON c.appointment_id  = a.appointment_id
+JOIN    bill         b ON b.consultation_id = c.consultation_id
+GROUP BY dep.dept_name
+ORDER BY avg_consultation_charge_ghs DESC;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+dept_name          | consultations_billed | avg_consultation_charge_ghs | avg_total_bill_ghs 
+----------------------------+----------------------+-----------------------------+--------------------
+ Cardiology                 |                   12 |                      350.00 |             487.92
+ Orthopaedics               |                    5 |                      300.00 |             417.40
+ Obstetrics and Gynaecology |                    5 |                      250.00 |             330.04
+ Paediatrics                |                   18 |                      200.00 |             326.83
+ Dental Surgery             |                    7 |                      180.00 |             288.77
+ General Outpatient (OPD)   |                   32 |                      150.00 |             242.47
+(6 rows)

@@ -1,0 +1,22 @@
+S02 - Create the tables
+=======================
+
+FILE: 02_create_tables.sql
+HOW:  Refresh Databases, open a Query Tool on hospital_db, open the file, press F5 (whole file). Expand hospital_db > Schemas > public > Tables and refresh.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+Query returned successfully (NOTICE lines 'does not exist, skipping' are normal the first time).
+
+List of relations
+ Schema |     Name     | Type  |  Owner   
+--------+--------------+-------+----------
+ public | appointment  | table | postgres
+ public | bill         | table | postgres
+ public | consultation | table | postgres
+ public | department   | table | postgres
+ public | doctor       | table | postgres
+ public | medication   | table | postgres
+ public | patient      | table | postgres
+ public | payment      | table | postgres
+ public | prescription | table | postgres
+(9 rows)

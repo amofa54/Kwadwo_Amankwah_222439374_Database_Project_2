@@ -1,0 +1,39 @@
+S37 - Granted permissions
+=========================
+
+FILE: 07_security.sql
+HOW:  Highlight the PART C SELECT and press F5.
+
+SQL RUN:
+SELECT  grantee                                           AS role,
+        table_name,
+        STRING_AGG(privilege_type, ', ' ORDER BY privilege_type) AS privileges
+FROM    information_schema.role_table_grants
+WHERE   grantee IN ('hospital_admin', 'doctor_role', 'receptionist_role')
+GROUP BY grantee, table_name
+ORDER BY grantee, table_name;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+role        |  table_name  |                          privileges                           
+-------------------+--------------+---------------------------------------------------------------
+ doctor_role       | appointment  | SELECT
+ doctor_role       | consultation | INSERT, SELECT, UPDATE
+ doctor_role       | department   | SELECT
+ doctor_role       | doctor       | SELECT
+ doctor_role       | medication   | SELECT
+ doctor_role       | patient      | SELECT
+ doctor_role       | prescription | INSERT, SELECT, UPDATE
+ hospital_admin    | appointment  | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | bill         | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | consultation | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | department   | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | doctor       | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | medication   | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | patient      | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | payment      | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ hospital_admin    | prescription | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+ receptionist_role | appointment  | INSERT, SELECT, UPDATE
+ receptionist_role | department   | SELECT
+ receptionist_role | doctor       | SELECT
+ receptionist_role | patient      | INSERT, SELECT, UPDATE
+(20 rows)

@@ -1,0 +1,30 @@
+S24 - Part 0 - bill before payment
+==================================
+
+FILE: 06b_transaction_demo.sql
+HOW:  Highlight PART 0 (DELETE, UPDATE, SELECT) and press F5.
+
+SQL RUN:
+-- PART 0: reset the demo bill (makes the demo re-runnable)
+-- ---------------------------------------------------------------------
+DELETE FROM payment
+WHERE  payment_reference LIKE 'DEMO-%';
+
+UPDATE bill
+SET    amount_paid = 0, status = 'Unpaid'
+WHERE  bill_number = 'BILL-2026-00077';
+
+SELECT bill_number, total_amount, amount_paid, balance, status
+FROM   bill WHERE bill_number = 'BILL-2026-00077';
+-- Expected: total 1250.00 | paid 0.00 | balance 1250.00 | Unpaid
+
+
+-- ---------------------------------------------------------------------
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+DELETE 0
+UPDATE 1
+   bill_number   | total_amount | amount_paid | balance | status 
+-----------------+--------------+-------------+---------+--------
+ BILL-2026-00077 |      1250.00 |        0.00 | 1250.00 | Unpaid
+(1 row)

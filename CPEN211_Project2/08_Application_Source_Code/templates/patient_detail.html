@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}{{ p.first_name }} {{ p.last_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div><h1 class="h4 mb-0">{{ p.first_name }} {{ p.last_name }}</h1>
+    <div class="text-muted small">{{ p.hospital_number }} · {{ 'Male' if p.gender=='M' else 'Female' }} · born {{ p.date_of_birth.strftime('%d %b %Y') }} · {{ p.blood_group or 'blood group unknown' }}</div></div>
+  {% if me.role in ('admin','receptionist') %}<a class="btn btn-brand" href="{{ url_for('appointment_new', hn=p.hospital_number) }}"><i class="bi bi-calendar-plus"></i> Book appointment</a>{% endif %}
+</div>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header bg-white fw-semibold">Contact</div><div class="card-body small">
+    <div><i class="bi bi-telephone"></i> {{ p.phone }}</div>
+    {% if p.email %}<div><i class="bi bi-envelope"></i> {{ p.email }}</div>{% endif %}
+    {% if p.address %}<div><i class="bi bi-geo-alt"></i> {{ p.address }}</div>{% endif %}
+    <div class="mt-2"><span class="text-muted">NHIS:</span> {{ p.nhis_number or 'Not insured' }}</div>
+    {% if p.emergency_contact_name %}<div><span class="text-muted">Emergency:</span> {{ p.emergency_contact_name }} ({{ p.emergency_contact_phone }})</div>{% endif %}
+    <div class="text-muted mt-2">Registered {{ p.registered_at.strftime('%d %b %Y') }}</div>
+  </div></div></div>
+  <div class="col-lg-8"><div class="card"><div class="card-header bg-white fw-semibold">Appointment history</div>
+    <div class="table-responsive"><table class="table table-sm mb-0 align-middle">
+      <thead class="table-light"><tr><th>#</th><th>Date</th><th>Doctor</th><th class="d-none d-md-table-cell">Reason</th><th>Status</th></tr></thead>
+      {% for h in history %}<tr><td>{{ h.visit_no }}</td><td>{{ h.appointment_time.strftime('%d %b %Y %H:%M') }}</td>
+        <td>{{ h.doctor }}<div class="small text-muted">{{ h.dept_name }}</div></td>
+        <td class="d-none d-md-table-cell">{{ h.reason }}</td><td><span class="badge status-{{ h.status|lower }}">{{ h.status }}</span></td></tr>
+      {% else %}<tr><td colspan="5" class="text-muted">No appointments yet.</td></tr>{% endfor %}
+    </table></div></div></div>
+</div>
+{% if me.role in ('doctor','admin') %}
+<div class="card mt-3"><div class="card-header bg-white fw-semibold">Clinical records
+  {% if me.role == 'doctor' %}<span class="badge text-bg-info ms-1">only your own consultations are visible (row-level security)</span>{% endif %}</div>
+  <div class="list-group list-group-flush">
+  {% for c in clinical %}<div class="list-group-item">
+    <div class="d-flex justify-content-between"><span class="fw-semibold">{{ c.diagnosis }}</span><span class="small text-muted">{{ c.consulted_at.strftime('%d %b %Y') }} · {{ c.doctor }}</span></div>
+    <div class="small">{{ c.symptoms }}</div>
+    {% if c.medicines %}<div class="small text-muted"><i class="bi bi-capsule"></i> {{ c.medicines }}</div>{% endif %}
+  </div>{% else %}<div class="list-group-item text-muted">No clinical records you are authorised to see.</div>{% endfor %}
+  </div></div>
+{% endif %}
+{% endblock %}

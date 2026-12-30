@@ -1,0 +1,8 @@
+S54 - App - duplicate payment rejected
+======================================
+
+FILE: app/ (python app.py)
+HOW:  Press the browser Back button and submit the same payment form again.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

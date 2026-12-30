@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Register patient{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Register a new patient</h1>
+<form method="post" class="card"><div class="card-body row g-3">
+  <div class="col-md-6"><label class="form-label">First name *</label><input class="form-control" name="first_name" required value="{{ f.first_name }}"></div>
+  <div class="col-md-6"><label class="form-label">Last name *</label><input class="form-control" name="last_name" required value="{{ f.last_name }}"></div>
+  <div class="col-6 col-md-3"><label class="form-label">Gender *</label>
+    <select class="form-select" name="gender" required><option value="">—</option>
+      <option value="M" {{ 'selected' if f.gender=='M' }}>Male</option><option value="F" {{ 'selected' if f.gender=='F' }}>Female</option></select></div>
+  <div class="col-6 col-md-3"><label class="form-label">Date of birth *</label><input class="form-control" type="date" name="date_of_birth" required value="{{ f.date_of_birth }}"></div>
+  <div class="col-md-3"><label class="form-label">Phone *</label><input class="form-control" name="phone" required placeholder="024-123-4567" value="{{ f.phone }}"></div>
+  <div class="col-md-3"><label class="form-label">Blood group</label>
+    <select class="form-select" name="blood_group"><option value="">Unknown</option>
+      {% for bg in ['O+','O-','A+','A-','B+','B-','AB+','AB-'] %}<option {{ 'selected' if f.blood_group==bg }}>{{ bg }}</option>{% endfor %}</select></div>
+  <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ f.email }}"></div>
+  <div class="col-md-6"><label class="form-label">NHIS number</label><input class="form-control" name="nhis_number" value="{{ f.nhis_number }}"></div>
+  <div class="col-12"><label class="form-label">Address</label><input class="form-control" name="address" value="{{ f.address }}"></div>
+  <div class="col-md-6"><label class="form-label">Emergency contact name</label><input class="form-control" name="ec_name" value="{{ f.ec_name }}"></div>
+  <div class="col-md-6"><label class="form-label">Emergency contact phone</label><input class="form-control" name="ec_phone" value="{{ f.ec_phone }}"></div>
+</div>
+<div class="card-footer bg-white d-flex gap-2"><button class="btn btn-brand">Register patient</button>
+  <a class="btn btn-link" href="{{ url_for('patients') }}">Cancel</a></div></form>
+<p class="small text-muted mt-2">A hospital number (OMC-xxxxxx) is assigned automatically. The database blocks duplicate registrations of the same person.</p>
+{% endblock %}

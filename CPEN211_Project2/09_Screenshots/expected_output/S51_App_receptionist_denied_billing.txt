@@ -1,0 +1,8 @@
+S51 - App - receptionist denied billing
+=======================================
+
+FILE: app/ (python app.py)
+HOW:  Still as recep_ama, type http://localhost:5000/bills in the address bar.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

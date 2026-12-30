@@ -1,0 +1,41 @@
+S18 - Indexes created
+=====================
+
+FILE: 05b_indexing_performance.sql
+HOW:  Highlight STEP 2 (the three CREATE INDEX statements down to the pg_indexes SELECT) and press F5.
+
+SQL RUN:
+-- PQ1: B-tree index on the phone column (equality search)
+CREATE INDEX idx_patient_phone
+    ON patient (phone);
+
+-- PQ2: composite index - finds the patient's rows AND returns them
+--      already sorted by time, so no separate sort is needed
+CREATE INDEX idx_appointment_patient_time
+    ON appointment (patient_id, appointment_time);
+
+-- PQ3: B-tree index on the payment date (range search)
+CREATE INDEX idx_payment_paid_at
+    ON payment (paid_at);
+
+ANALYZE patient; ANALYZE appointment; ANALYZE payment;
+
+-- list the new indexes (screenshot this)
+SELECT tablename, indexname, indexdef
+FROM   pg_indexes
+WHERE  indexname IN ('idx_patient_phone', 'idx_appointment_patient_time', 'idx_payment_paid_at')
+ORDER BY tablename;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+ANALYZE
+ANALYZE
+  tablename  |          indexname           |                                                  indexdef                                                  
+-------------+------------------------------+------------------------------------------------------------------------------------------------------------
+ appointment | idx_appointment_patient_time | CREATE INDEX idx_appointment_patient_time ON public.appointment USING btree (patient_id, appointment_time)
+ patient     | idx_patient_phone            | CREATE INDEX idx_patient_phone ON public.patient USING btree (phone)
+ payment     | idx_payment_paid_at          | CREATE INDEX idx_payment_paid_at ON public.payment USING btree (paid_at)
+(3 rows)

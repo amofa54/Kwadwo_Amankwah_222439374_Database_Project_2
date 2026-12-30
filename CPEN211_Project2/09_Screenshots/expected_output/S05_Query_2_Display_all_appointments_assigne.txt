@@ -1,0 +1,45 @@
+S05 - Query 2 - Display all appointments assigned to a doctor
+=============================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q2 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q2. Display all appointments assigned to a doctor
+-- ---------------------------------------------------------------------
+SELECT  'Dr. ' || d.first_name || ' ' || d.last_name  AS doctor,
+        a.appointment_id,
+        a.appointment_time,
+        p.hospital_number,
+        p.first_name || ' ' || p.last_name            AS patient,
+        a.reason,
+        a.status
+FROM    appointment a
+JOIN    doctor  d ON d.doctor_id  = a.doctor_id
+JOIN    patient p ON p.patient_id = a.patient_id
+WHERE   d.staff_number = 'DOC-1001'
+ORDER BY a.appointment_time;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+doctor       | appointment_id |  appointment_time   | hospital_number |     patient      |       reason       |  status   
+-------------------+----------------+---------------------+-----------------+------------------+--------------------+-----------
+ Dr. Kwame Boateng |              3 | 2026-01-14 08:30:00 | OMC-000033      | Abena Kwarteng   | Fever and headache | Completed
+ Dr. Kwame Boateng |              8 | 2026-01-27 09:00:00 | OMC-000037      | Daniel Tagoe     | Routine check-up   | Completed
+ Dr. Kwame Boateng |             10 | 2026-02-05 10:30:00 | OMC-000038      | Mabel Odoi       | Fever and headache | Completed
+ Dr. Kwame Boateng |             17 | 2026-03-05 11:30:00 | OMC-000009      | Adwoa Gyamfi     | Fever and headache | Completed
+ Dr. Kwame Boateng |             31 | 2026-05-06 09:30:00 | OMC-000003      | Priscilla Addo   | Cough              | No-Show
+ Dr. Kwame Boateng |             37 | 2026-06-04 08:00:00 | OMC-000017      | Priscilla Wiredu | Stomach pain       | Completed
+ Dr. Kwame Boateng |             53 | 2026-08-12 09:30:00 | OMC-000012      | Comfort Opoku    | Diabetes review    | Completed
+ Dr. Kwame Boateng |             54 | 2026-08-13 10:30:00 | OMC-000008      | Paa Frimpong     | Routine check-up   | Completed
+ Dr. Kwame Boateng |             57 | 2026-08-19 09:30:00 | OMC-000036      | Fiifi Baah       | Routine check-up   | Completed
+ Dr. Kwame Boateng |             58 | 2026-08-20 12:00:00 | OMC-000005      | Aseye Ansah      | Routine check-up   | Completed
+ Dr. Kwame Boateng |             60 | 2026-08-20 15:00:00 | OMC-000012      | Comfort Opoku    | Diabetes review    | Completed
+ Dr. Kwame Boateng |             63 | 2026-09-01 08:30:00 | OMC-000043      | Mawuli Agyei     | Fever and headache | Completed
+ Dr. Kwame Boateng |             67 | 2026-09-22 12:00:00 | OMC-000008      | Paa Frimpong     | Diabetes review    | Completed
+ Dr. Kwame Boateng |             70 | 2026-10-02 15:30:00 | OMC-000029      | Yaw Boakye       | Cough              | Completed
+ Dr. Kwame Boateng |             87 | 2026-11-17 15:00:00 | OMC-000017      | Priscilla Wiredu | Diabetes review    | Completed
+ Dr. Kwame Boateng |             95 | 2026-12-08 10:30:00 | OMC-000010      | Mawuli Larbi     | Routine check-up   | Completed
+ Dr. Kwame Boateng |            104 | 2027-01-27 09:30:00 | OMC-000039      | Gifty Quaicoe    | Routine check-up   | Scheduled
+ Dr. Kwame Boateng |            105 | 2027-01-27 14:00:00 | OMC-000045      | Delali Mills     | Cough              | Scheduled
+(18 rows)

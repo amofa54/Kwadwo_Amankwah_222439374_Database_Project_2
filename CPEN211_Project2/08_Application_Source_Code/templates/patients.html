@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Patients{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <h1 class="h4 mb-0">Patients</h1>
+  {% if me.role in ('admin','receptionist') %}<a class="btn btn-brand" href="{{ url_for('patient_new') }}"><i class="bi bi-person-plus"></i> Register patient</a>{% endif %}
+</div>
+<form class="input-group mb-3" method="get">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Search by name, hospital number or exact phone">
+  <button class="btn btn-outline-brand"><i class="bi bi-search"></i></button>
+</form>
+<div class="table-responsive card"><table class="table table-hover align-middle mb-0">
+  <thead class="table-light"><tr><th>Hospital no.</th><th>Name</th><th class="d-none d-md-table-cell">Gender</th><th class="d-none d-md-table-cell">Date of birth</th><th>Phone</th><th class="d-none d-lg-table-cell">NHIS</th></tr></thead>
+  <tbody>
+  {% for p in rows %}
+  <tr onclick="location.href='{{ url_for('patient_detail', pid=p.patient_id) }}'" style="cursor:pointer">
+    <td><span class="badge text-bg-light">{{ p.hospital_number }}</span></td>
+    <td class="fw-semibold">{{ p.first_name }} {{ p.last_name }}</td>
+    <td class="d-none d-md-table-cell">{{ p.gender }}</td>
+    <td class="d-none d-md-table-cell">{{ p.date_of_birth.strftime('%d %b %Y') }}</td>
+    <td>{{ p.phone }}</td>
+    <td class="d-none d-lg-table-cell">{{ p.nhis_number or '—' }}</td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="text-muted">No patients found.</td></tr>{% endfor %}
+  </tbody></table></div>
+<p class="small text-muted mt-2">Showing up to 50 records, newest registrations first.</p>
+{% endblock %}

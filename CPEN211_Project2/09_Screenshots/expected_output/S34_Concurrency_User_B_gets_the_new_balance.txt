@@ -1,0 +1,9 @@
+S34 - Concurrency - User B gets the new balance
+===============================================
+
+FILE: 06d_concurrency_user_B.sql
+HOW:  Tab 1: run STEP 5 (COMMIT). Switch to Tab 2: its STEP 3 query has now finished. Screenshot its result.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+bill_number | amount_paid | balance | status
+BILL-2026-00077 | 1100.00 | 150.00 | Partially Paid

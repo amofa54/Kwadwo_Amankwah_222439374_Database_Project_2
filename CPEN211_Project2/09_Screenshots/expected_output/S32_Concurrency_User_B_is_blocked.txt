@@ -1,0 +1,12 @@
+S32 - Concurrency - User B is blocked
+=====================================
+
+FILE: 06c (Tab 1) and 06d (Tab 2)
+HOW:  Tab 1: run STEP 1 then STEP 2 of 06c (do not commit). Tab 2: run STEP 3 of 06d. Screenshot Tab 2 while the query is still running.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+User A STEP 1 result:
+bill_number | amount_paid | balance | status
+BILL-2026-00077 | 600.00 | 650.00 | Partially Paid
+
+User B: query running... waiting for User A's lock (waited 2.0 s in the test run).

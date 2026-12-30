@@ -1,0 +1,39 @@
+S04 - Query 1 - Retrieve patient appointment histories
+======================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q1 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q1. Retrieve patient appointment histories
+--     (window function ROW_NUMBER() numbers each visit)
+-- ---------------------------------------------------------------------
+SELECT  p.hospital_number,
+        p.first_name || ' ' || p.last_name                        AS patient,
+        ROW_NUMBER() OVER (PARTITION BY p.patient_id
+                           ORDER BY a.appointment_time)           AS visit_no,
+        a.appointment_time,
+        'Dr. ' || d.first_name || ' ' || d.last_name              AS doctor,
+        dep.dept_name,
+        a.reason,
+        a.status,
+        c.diagnosis
+FROM    patient      p
+JOIN    appointment  a   ON a.patient_id     = p.patient_id
+JOIN    doctor       d   ON d.doctor_id      = a.doctor_id
+JOIN    department   dep ON dep.department_id = d.department_id
+LEFT JOIN consultation c ON c.appointment_id = a.appointment_id
+WHERE   p.hospital_number = 'OMC-000021'
+ORDER BY a.appointment_time;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+hospital_number |    patient    | visit_no |  appointment_time   |      doctor      |  dept_name  |       reason        |  status   |           diagnosis            
+-----------------+---------------+----------+---------------------+------------------+-------------+---------------------+-----------+--------------------------------
+ OMC-000021      | Yayra Lamptey |        1 | 2026-01-20 09:00:00 | Dr. Akosua Darko | Paediatrics | Immunisation review | Completed | Healthy child - routine review
+ OMC-000021      | Yayra Lamptey |        2 | 2026-03-16 10:00:00 | Dr. Akosua Darko | Paediatrics | Child cough         | Completed | Childhood asthma
+ OMC-000021      | Yayra Lamptey |        3 | 2026-05-26 11:00:00 | Dr. Yaw Ofori    | Paediatrics | Diarrhoea           | Completed | Acute gastroenteritis
+ OMC-000021      | Yayra Lamptey |        4 | 2026-07-24 09:00:00 | Dr. Akosua Darko | Paediatrics | Diarrhoea           | Completed | Acute gastroenteritis
+ OMC-000021      | Yayra Lamptey |        5 | 2026-10-07 09:00:00 | Dr. Akosua Darko | Paediatrics | Child cough         | Completed | Childhood asthma
+ OMC-000021      | Yayra Lamptey |        6 | 2026-11-02 15:30:00 | Dr. Yaw Ofori    | Paediatrics | Child cough         | Completed | Childhood asthma
+(6 rows)

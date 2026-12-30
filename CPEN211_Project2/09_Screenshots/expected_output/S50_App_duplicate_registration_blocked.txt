@@ -1,0 +1,8 @@
+S50 - App - duplicate registration blocked
+==========================================
+
+FILE: app/ (python app.py)
+HOW:  Register the same person again (same name, date of birth, phone).
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+(screenshot of the browser)

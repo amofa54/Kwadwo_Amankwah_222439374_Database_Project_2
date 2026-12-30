@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <h1 class="h4 mb-0">Reports · {{ year }}</h1>
+  <form><select class="form-select form-select-sm" name="year" onchange="this.form.submit()">
+    {% for y in range(today.year, today.year - 9, -1) %}<option {{ 'selected' if y == year }}>{{ y }}</option>{% endfor %}</select></form>
+</div>
+<div class="card mb-4"><div class="card-header bg-white fw-semibold">Monthly hospital revenue</div><div class="card-body">
+  {% for m in monthly %}
+  <div class="d-flex align-items-center gap-2 mb-1 small">
+    <div style="width:5.5rem">{{ m.month }}</div>
+    <div class="flex-grow-1"><div class="bar" style="width: {{ (m.rev|float / peak * 100)|round(1) }}%"></div></div>
+    <div class="text-end" style="width:7.5rem">{{ m.rev|ghs }}</div>
+    <div class="text-end text-muted d-none d-md-block" style="width:8.5rem">total {{ m.running|ghs }}</div>
+  </div>{% else %}<div class="text-muted">No payments in {{ year }}.</div>{% endfor %}
+</div></div>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card"><div class="card-header bg-white fw-semibold">Revenue by department</div>
+    <div class="table-responsive"><table class="table table-sm mb-0 align-middle">
+      <thead class="table-light"><tr><th>Department</th><th class="text-end">Billed</th><th class="text-end">Collected</th><th class="text-end">Outstanding</th><th class="text-end d-none d-md-table-cell">Avg consult</th></tr></thead>
+      {% for d in dept %}<tr><td>{{ d.dept_name }}</td><td class="text-end">{{ d.billed|ghs }}</td><td class="text-end">{{ d.collected|ghs }}</td><td class="text-end">{{ d.outstanding|ghs }}</td><td class="text-end d-none d-md-table-cell">{{ d.avg_consult|ghs }}</td></tr>{% endfor %}
+    </table></div></div></div>
+  <div class="col-lg-5"><div class="card"><div class="card-header bg-white fw-semibold">Doctors ranked by consultations</div>
+    <div class="table-responsive"><table class="table table-sm mb-0">
+      {% for r in ranking %}<tr><td class="text-muted">#{{ r.rank }}</td><td>{{ r.doctor }}<div class="small text-muted">{{ r.specialization }}</div></td><td class="text-end fw-semibold">{{ r.consultations }}</td></tr>{% endfor %}
+    </table></div></div></div>
+</div>
+{% endblock %}

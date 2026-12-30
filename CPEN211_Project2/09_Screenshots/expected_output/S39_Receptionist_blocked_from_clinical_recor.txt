@@ -1,0 +1,14 @@
+S39 - Receptionist blocked from clinical records
+================================================
+
+FILE: 07_security.sql
+HOW:  Highlight D2 and press F5.
+
+SQL RUN:
+-- D2. ...but a receptionist can NOT read clinical records
+SET ROLE recep_ama;
+SELECT * FROM consultation LIMIT 5;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+SET
+ERROR:  permission denied for table consultation

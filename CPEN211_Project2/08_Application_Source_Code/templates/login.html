@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-md-5">
+  <div class="col-12 col-sm-9 col-md-6 col-lg-4">
+    <div class="text-center mb-4">
+      <div class="brand-badge mx-auto mb-2"><i class="bi bi-hospital"></i></div>
+      <h1 class="h4 mb-0">Odo Medical Centre</h1>
+      <p class="text-muted small">Hospital Management & Patient Records</p>
+    </div>
+    <div class="card shadow-sm"><div class="card-body p-4">
+      <form method="post" autocomplete="off">
+        <div class="mb-3"><label class="form-label" for="u">Username</label>
+          <input class="form-control" id="u" name="username" required autofocus placeholder="e.g. recep_ama"></div>
+        <div class="mb-3"><label class="form-label" for="p">Password</label>
+          <input class="form-control" id="p" name="password" type="password" required></div>
+        <button class="btn btn-brand w-100">Log in</button>
+      </form>
+    </div></div>
+    <div class="card mt-3 border-0 bg-light"><div class="card-body small">
+      <div class="fw-semibold mb-1">Demo accounts (PostgreSQL roles from script 07)</div>
+      <table class="table table-sm mb-0 small">
+        <tr><td>Administrator</td><td><code>admin_kwame</code></td><td><code>Admin@2026</code></td></tr>
+        <tr><td>Doctor</td><td><code>dr_boateng</code></td><td><code>Doctor@2026</code></td></tr>
+        <tr><td>Receptionist</td><td><code>recep_ama</code></td><td><code>Recep@2026</code></td></tr>
+      </table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

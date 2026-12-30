@@ -1,0 +1,15 @@
+S33 - Concurrency - lock seen from User A
+=========================================
+
+FILE: 06c_concurrency_user_A.sql
+HOW:  Tab 1: run STEP 4 (the pg_stat_activity SELECT).
+
+SQL RUN:
+SELECT pid, usename, state, wait_event_type, wait_event, LEFT(query, 60) AS query
+FROM   pg_stat_activity
+WHERE  datname = 'hospital_db' AND state <> 'idle' AND pid <> pg_backend_pid();
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+pid | usename | state | wait_event_type | wait_event | query
+28950 | postgres | active | Lock | transactionid | SELECT bill_number, amount_paid, balance, status
+FROM   bill

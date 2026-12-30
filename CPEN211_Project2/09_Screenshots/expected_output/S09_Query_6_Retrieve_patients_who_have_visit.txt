@@ -1,0 +1,31 @@
+S09 - Query 6 - Retrieve patients who have visited the hospital more than three times
+=====================================================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q6 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q6. Retrieve patients who have visited the hospital more than three times
+--     (a visit = a completed appointment)
+-- ---------------------------------------------------------------------
+SELECT  p.hospital_number,
+        p.first_name || ' ' || p.last_name  AS patient,
+        COUNT(*)                            AS visits,
+        MIN(a.appointment_time)::DATE       AS first_visit,
+        MAX(a.appointment_time)::DATE       AS last_visit
+FROM    patient p
+JOIN    appointment a ON a.patient_id = p.patient_id
+WHERE   a.status = 'Completed'
+GROUP BY p.patient_id, p.hospital_number, p.first_name, p.last_name
+HAVING  COUNT(*) > 3
+ORDER BY visits DESC, patient;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+hospital_number |     patient      | visits | first_visit | last_visit 
+-----------------+------------------+--------+-------------+------------
+ OMC-000021      | Yayra Lamptey    |      6 | 2026-01-20  | 2026-11-02
+ OMC-000030      | Doris Dankwa     |      4 | 2026-01-26  | 2026-10-13
+ OMC-000008      | Paa Frimpong     |      4 | 2026-06-11  | 2026-11-23
+ OMC-000017      | Priscilla Wiredu |      4 | 2026-01-06  | 2026-11-17
+(4 rows)

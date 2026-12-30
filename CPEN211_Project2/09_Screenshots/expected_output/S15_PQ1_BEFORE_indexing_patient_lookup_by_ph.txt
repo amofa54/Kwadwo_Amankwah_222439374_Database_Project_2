@@ -1,0 +1,22 @@
+S15 - PQ1 BEFORE indexing - patient lookup by phone
+===================================================
+
+FILE: 05b_indexing_performance.sql
+HOW:  Highlight the EXPLAIN ANALYZE under 'PQ1 (before)' and press F5. Screenshot the plan, including the Execution Time line.
+
+SQL RUN:
+-- PQ1 (before): find a patient by phone number
+EXPLAIN ANALYZE
+SELECT patient_id, hospital_number, first_name, last_name, phone
+FROM   patient
+WHERE  phone = '020-0054321';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Seq Scan on patient  (cost=0.00..2790.56 rows=1 width=42) (actual time=7.149..11.325 rows=1 loops=1)
+   Filter: ((phone)::text = '020-0054321'::text)
+   Rows Removed by Filter: 100044
+ Planning Time: 0.546 ms
+ Execution Time: 11.365 ms
+(5 rows)

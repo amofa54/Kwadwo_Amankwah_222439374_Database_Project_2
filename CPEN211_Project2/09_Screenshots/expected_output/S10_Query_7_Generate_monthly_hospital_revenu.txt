@@ -1,0 +1,42 @@
+S10 - Query 7 - Generate monthly hospital revenue reports
+=========================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q7 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q7. Generate monthly hospital revenue reports
+--     (CTE + window functions: running total and month-on-month change)
+-- ---------------------------------------------------------------------
+WITH monthly AS (
+    SELECT  DATE_TRUNC('month', pay.paid_at)::DATE  AS month_start,
+            COUNT(*)                                AS payments,
+            SUM(pay.amount)                         AS revenue_ghs
+    FROM    payment pay
+    GROUP BY DATE_TRUNC('month', pay.paid_at)
+)
+SELECT  TO_CHAR(month_start, 'YYYY Mon')                              AS month,
+        payments,
+        revenue_ghs,
+        SUM(revenue_ghs) OVER (ORDER BY month_start)                 AS running_total_ghs,
+        revenue_ghs - LAG(revenue_ghs) OVER (ORDER BY month_start)   AS change_vs_last_month
+FROM    monthly
+ORDER BY month_start;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+month   | payments | revenue_ghs | running_total_ghs | change_vs_last_month 
+----------+----------+-------------+-------------------+----------------------
+ 2026 Jan |        8 |     2763.80 |           2763.80 |                     
+ 2026 Feb |        6 |     1439.00 |           4202.80 |             -1324.80
+ 2026 Mar |        4 |      956.80 |           5159.60 |              -482.20
+ 2026 Apr |        6 |     1671.00 |           6830.60 |               714.20
+ 2026 May |        5 |     1972.00 |           8802.60 |               301.00
+ 2026 Jun |        4 |      912.80 |           9715.40 |             -1059.20
+ 2026 Jul |        8 |     2403.00 |          12118.40 |              1490.20
+ 2026 Aug |       10 |     2167.60 |          14286.00 |              -235.40
+ 2026 Sep |        5 |      942.60 |          15228.60 |             -1225.00
+ 2026 Oct |        5 |      832.60 |          16061.20 |              -110.00
+ 2026 Nov |        4 |      900.00 |          16961.20 |                67.40
+ 2026 Dec |        4 |      950.20 |          17911.40 |                50.20
+(12 rows)

@@ -1,0 +1,18 @@
+S44 - REVOKE - update now denied
+================================
+
+FILE: 07_security.sql
+HOW:  Highlight E2 and press F5.
+
+SQL RUN:
+-- E2. Revoke UPDATE on appointments from receptionists, then try again
+RESET ROLE;
+REVOKE UPDATE ON appointment FROM receptionist_role;
+SET ROLE recep_ama;
+UPDATE appointment SET reason = reason WHERE appointment_id = 1;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+RESET
+REVOKE
+SET
+ERROR:  permission denied for table appointment

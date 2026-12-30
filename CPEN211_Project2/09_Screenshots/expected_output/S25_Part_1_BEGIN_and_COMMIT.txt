@@ -1,0 +1,46 @@
+S25 - Part 1 - BEGIN and COMMIT
+===============================
+
+FILE: 06b_transaction_demo.sql
+HOW:  Highlight PART 1 from BEGIN; down to the SELECT after COMMIT; and press F5.
+
+SQL RUN:
+BEGIN;
+
+    -- lock the bill so nobody else can change it until we finish
+    SELECT bill_id, balance FROM bill
+    WHERE  bill_number = 'BILL-2026-00077'
+    FOR UPDATE;
+
+    -- 1. record the payment
+    INSERT INTO payment (bill_id, amount, payment_method, payment_reference)
+    SELECT bill_id, 500.00, 'Mobile Money', 'DEMO-MOMO-0001'
+    FROM   bill WHERE bill_number = 'BILL-2026-00077';
+
+    -- 2. update the outstanding balance
+    UPDATE bill
+    SET    amount_paid = amount_paid + 500.00,
+           status      = CASE WHEN amount_paid + 500.00 >= total_amount
+                              THEN 'Paid' ELSE 'Partially Paid' END
+    WHERE  bill_number = 'BILL-2026-00077';
+
+COMMIT;
+
+SELECT b.bill_number, b.total_amount, b.amount_paid, b.balance, b.status,
+       (SELECT COUNT(*) FROM payment p WHERE p.bill_id = b.bill_id) AS payments_recorded
+FROM   bill b WHERE b.bill_number = 'BILL-2026-00077';
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+BEGIN
+ bill_id | balance 
+---------+---------
+      77 | 1250.00
+(1 row)
+
+INSERT 0 1
+UPDATE 1
+COMMIT
+   bill_number   | total_amount | amount_paid | balance |     status     | payments_recorded 
+-----------------+--------------+-------------+---------+----------------+-------------------
+ BILL-2026-00077 |      1250.00 |      500.00 |  750.00 | Partially Paid |                 1
+(1 row)

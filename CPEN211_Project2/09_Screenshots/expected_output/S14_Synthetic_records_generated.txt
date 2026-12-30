@@ -1,0 +1,16 @@
+S14 - Synthetic records generated
+=================================
+
+FILE: 05a_generate_bulk_data.sql
+HOW:  Run the whole file (F5). It takes 30-90 seconds. Screenshot the table sizes at the end.
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+ANALYZE
+  table_name  | records 
+--------------+---------
+ patient      |  100045
+ appointment  |  300106
+ consultation |  240079
+ bill         |  240079
+ payment      |  180069
+(5 rows)

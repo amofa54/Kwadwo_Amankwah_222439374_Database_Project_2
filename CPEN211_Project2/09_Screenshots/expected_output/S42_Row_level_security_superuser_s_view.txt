@@ -1,0 +1,17 @@
+S42 - Row-level security - superuser's view
+===========================================
+
+FILE: 07_security.sql
+HOW:  Highlight RESET ROLE; and the second SELECT, and press F5.
+
+SQL RUN:
+RESET ROLE;
+SELECT  'postgres (superuser)' AS logged_in_as, COUNT(*) AS consultations_visible
+FROM    consultation;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+RESET
+     logged_in_as     | consultations_visible 
+----------------------+-----------------------
+ postgres (superuser) |                    79
+(1 row)

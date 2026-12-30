@@ -1,0 +1,30 @@
+S47 - Restored database verified
+================================
+
+FILE: 08_verify_restore.sql
+HOW:  In pgAdmin refresh Databases, open a Query Tool on hospital_db_restored, run 08_verify_restore.sql. Screenshot the first result (highlight the first SELECT).
+
+SQL RUN:
+SELECT CURRENT_DATABASE() AS database, table_name, records FROM (
+    SELECT 1 AS n, 'department'   AS table_name, COUNT(*) AS records FROM department   UNION ALL
+    SELECT 2,      'doctor',                     COUNT(*)            FROM doctor       UNION ALL
+    SELECT 3,      'patient',                    COUNT(*)            FROM patient      UNION ALL
+    SELECT 4,      'appointment',                COUNT(*)            FROM appointment  UNION ALL
+    SELECT 5,      'consultation',               COUNT(*)            FROM consultation UNION ALL
+    SELECT 6,      'prescription',               COUNT(*)            FROM prescription UNION ALL
+    SELECT 7,      'bill',                       COUNT(*)            FROM bill         UNION ALL
+    SELECT 8,      'payment',                    COUNT(*)            FROM payment
+) t ORDER BY n;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+database       |  table_name  | records 
+----------------------+--------------+---------
+ hospital_db_restored | department   |       6
+ hospital_db_restored | doctor       |      12
+ hospital_db_restored | patient      |      45
+ hospital_db_restored | appointment  |     106
+ hospital_db_restored | consultation |      79
+ hospital_db_restored | prescription |     100
+ hospital_db_restored | bill         |      79
+ hospital_db_restored | payment      |      73
+(8 rows)

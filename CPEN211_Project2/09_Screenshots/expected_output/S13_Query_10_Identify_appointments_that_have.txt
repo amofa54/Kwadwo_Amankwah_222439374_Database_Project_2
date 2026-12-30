@@ -1,0 +1,54 @@
+S13 - Query 10 - Identify appointments that have not been completed
+===================================================================
+
+FILE: 04_queries.sql
+HOW:  Highlight Q10 (from its first SELECT/WITH to the ;) and press F5.
+
+SQL RUN:
+-- ---------------------------------------------------------------------
+-- Q10. Identify appointments that have not been completed
+-- ---------------------------------------------------------------------
+SELECT  a.appointment_id,
+        a.appointment_time,
+        a.status,
+        p.hospital_number,
+        p.first_name || ' ' || p.last_name           AS patient,
+        'Dr. ' || d.first_name || ' ' || d.last_name AS doctor,
+        a.reason
+FROM    appointment a
+JOIN    patient p ON p.patient_id = a.patient_id
+JOIN    doctor  d ON d.doctor_id  = a.doctor_id
+WHERE   a.status <> 'Completed'
+ORDER BY a.status, a.appointment_time;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+appointment_id |  appointment_time   |  status   | hospital_number |     patient      |      doctor       |        reason        
+----------------+---------------------+-----------+-----------------+------------------+-------------------+----------------------
+             13 | 2026-02-20 08:30:00 | Cancelled | OMC-000012      | Comfort Opoku    | Dr. Nana Agyeman  | Lower abdominal pain
+             30 | 2026-05-04 11:00:00 | Cancelled | OMC-000044      | Mawuli Arthur    | Dr. Kofi Asante   | High blood pressure
+             51 | 2026-08-06 11:30:00 | Cancelled | OMC-000010      | Mawuli Larbi     | Dr. Selorm Agbeko | Dental cleaning
+             74 | 2026-10-07 14:30:00 | Cancelled | OMC-000007      | Doris Badu       | Dr. Akosua Darko  | Diarrhoea
+             80 | 2026-10-27 12:30:00 | Cancelled | OMC-000014      | Enyonam Quartey  | Dr. Yaw Ofori     | Immunisation review
+             83 | 2026-11-09 15:30:00 | Cancelled | OMC-000037      | Daniel Tagoe     | Dr. Kojo Antwi    | Knee pain
+             85 | 2026-11-17 10:00:00 | Cancelled | OMC-000038      | Mabel Odoi       | Dr. Kofi Asante   | Palpitations
+             90 | 2026-11-30 08:30:00 | Cancelled | OMC-000028      | Araba Ampofo     | Dr. Yaw Ofori     | Child cough
+             25 | 2026-04-16 10:30:00 | No-Show   | OMC-000033      | Abena Kwarteng   | Dr. Kofi Asante   | Chest pain
+             28 | 2026-04-30 12:30:00 | No-Show   | OMC-000023      | Yaw Acheampong   | Dr. Adwoa Sarpong | Ankle injury
+             31 | 2026-05-06 09:30:00 | No-Show   | OMC-000003      | Priscilla Addo   | Dr. Kwame Boateng | Cough
+             38 | 2026-06-11 08:00:00 | No-Show   | OMC-000004      | Esther Tetteh    | Dr. Kojo Antwi    | Back pain
+             45 | 2026-07-22 08:00:00 | No-Show   | OMC-000018      | Gifty Yeboah     | Dr. Selorm Agbeko | Dental cleaning
+             52 | 2026-08-07 11:00:00 | No-Show   | OMC-000017      | Priscilla Wiredu | Dr. Kojo Antwi    | Ankle injury
+             84 | 2026-11-12 15:30:00 | No-Show   | OMC-000030      | Doris Dankwa     | Dr. Selorm Agbeko | Dental cleaning
+             89 | 2026-11-23 14:30:00 | No-Show   | OMC-000003      | Priscilla Addo   | Dr. Efua Mensah   | Diabetes review
+             96 | 2026-12-21 08:30:00 | Scheduled | OMC-000025      | Enyonam Kyei     | Dr. Efua Mensah   | Cough
+             97 | 2026-12-23 12:30:00 | Scheduled | OMC-000034      | Akosua Adjei     | Dr. Efua Mensah   | Routine check-up
+             98 | 2026-12-29 08:30:00 | Scheduled | OMC-000004      | Esther Tetteh    | Dr. Efua Mensah   | Cough
+             99 | 2027-01-08 10:30:00 | Scheduled | OMC-000031      | Mabel Asamoah    | Dr. Adwoa Sarpong | Back pain
+            100 | 2027-01-08 12:00:00 | Scheduled | OMC-000024      | Linda Dogbe      | Dr. Efua Mensah   | Fever and headache
+            101 | 2027-01-14 13:00:00 | Scheduled | OMC-000008      | Paa Frimpong     | Dr. Kojo Antwi    | Ankle injury
+            102 | 2027-01-21 14:00:00 | Scheduled | OMC-000041      | Esther Ashong    | Dr. Dzifa Kumi    | Dental cleaning
+            103 | 2027-01-21 14:30:00 | Scheduled | OMC-000026      | Naa Nyarko       | Dr. Adwoa Sarpong | Ankle injury
+            104 | 2027-01-27 09:30:00 | Scheduled | OMC-000039      | Gifty Quaicoe    | Dr. Kwame Boateng | Routine check-up
+            105 | 2027-01-27 14:00:00 | Scheduled | OMC-000045      | Delali Mills     | Dr. Kwame Boateng | Cough
+            106 | 2027-01-28 10:30:00 | Scheduled | OMC-000022      | Kwame Bonsu      | Dr. Efua Mensah   | Diabetes review
+(27 rows)

@@ -1,0 +1,27 @@
+S36 - Role creation
+===================
+
+FILE: 07_security.sql
+HOW:  Run PART A (setup) first: highlight from A1-A3 down to the end of A8 and press F5. Then highlight the PART B SELECT and press F5.
+
+SQL RUN:
+SELECT  u.rolname                       AS login_user,
+        g.rolname                       AS member_of_group,
+        u.rolcanlogin                   AS can_login,
+        u.rolcreaterole                 AS can_create_roles
+FROM    pg_roles u
+JOIN    pg_auth_members m ON m.member = u.oid
+JOIN    pg_roles g        ON g.oid    = m.roleid
+WHERE   g.rolname IN ('hospital_admin', 'doctor_role', 'receptionist_role')
+ORDER BY g.rolname, u.rolname;
+
+EXPECTED OUTPUT (from the test run; times and dates will differ):
+login_user  |  member_of_group  | can_login | can_create_roles 
+-------------+-------------------+-----------+------------------
+ dr_boateng  | doctor_role       | t         | f
+ dr_mensah   | doctor_role       | t         | f
+ dr_ofori    | doctor_role       | t         | f
+ admin_kwame | hospital_admin    | t         | t
+ recep_ama   | receptionist_role | t         | f
+ recep_kojo  | receptionist_role | t         | f
+(6 rows)
